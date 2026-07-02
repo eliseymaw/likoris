@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050507">
+  <meta name="description" content="Ликорис — интерактивная история одного воспоминания. Прокручивайте медленно.">
+  <title>Ликорис — история одного воспоминания</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+  <!-- ═══════════ ПРЕЛОАДЕР / ВХОД ═══════════ -->
+  <div id="preloader" role="button" tabindex="0" aria-label="Войти в историю">
+    <div class="pre-inner">
+      <div class="pre-ring" aria-hidden="true"></div>
+      <h1 class="pre-title">ЛИКОРИС</h1>
+      <p class="pre-sub">история одного воспоминания</p>
+      <p class="pre-hint">наденьте наушники&nbsp;·&nbsp;сделайте вдох</p>
+      <p class="pre-enter">коснитесь экрана, чтобы войти</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ МИР (фиксированные слои) ═══════════ -->
+  <div class="world" aria-hidden="true">
+    <div class="heart-glow" id="heart-glow"></div>
+    <canvas id="webgl"></canvas>
+    <canvas id="atmo"></canvas>
+    <div class="cityscape" id="cityscape">
+      <div class="neon neon-a"></div>
+      <div class="neon neon-b"></div>
+    </div>
+    <div class="lightning" id="lightning"></div>
+    <div class="moon" id="moon"><div class="moon-core"></div></div>
+    <canvas id="glass"></canvas>
+    <div class="whiteout" id="whiteout"></div>
+  </div>
+
+  <!-- ═══════════ ИСТОРИЯ ═══════════ -->
+  <main id="story">
+
+    <!-- I. Пустота -->
+    <section class="scene" id="s-void">
+      <div class="content">
+        <div data-anim aria-hidden="true"><div class="heart-dot"></div></div>
+        <p class="label" data-anim>I</p>
+        <h2 class="big" data-anim>Сначала не&nbsp;было ничего.</h2>
+        <p class="sub" data-anim>Только стук сердца. И&nbsp;он был не&nbsp;моим.</p>
+      </div>
+    </section>
+
+    <!-- Эпиграф -->
+    <section class="scene" id="s-epigraph">
+      <div class="content">
+        <p class="label" data-anim>эта история — не&nbsp;о&nbsp;потере</p>
+        <h2 class="big quote" data-anim>Любовь существует не&nbsp;для того, чтобы владеть человеком.<br>
+        <em>Она существует, чтобы изменить его навсегда.</em></h2>
+      </div>
+    </section>
+
+    <!-- II. Ликорис -->
+    <section class="scene tall" id="s-lily">
+      <div class="content">
+        <p class="label" data-anim>II · ликорис</p>
+        <h2 class="big" data-anim>Эти цветы растут там, где расставание уже случилось.</h2>
+        <p class="sub" data-anim>Просто об&nbsp;этом ещё никто не&nbsp;знает.</p>
+      </div>
+    </section>
+
+    <!-- III. Дождь -->
+    <section class="scene tall" id="s-rain">
+      <div class="content">
+        <p class="label" data-anim>III · дождь</p>
+        <h2 class="big" data-anim>Ты появилась в&nbsp;тот вечер, когда город забыл, как заканчивается дождь.</h2>
+        <p class="sub" data-anim>С&nbsp;тех пор он так и&nbsp;идёт. Где-то внутри меня.</p>
+      </div>
+    </section>
+
+    <!-- IV. Осколки -->
+    <section class="scene xtall" id="s-memory">
+      <div class="shards" aria-hidden="true">
+        <div class="shard shard-1" data-speed="0.6"><span>твой смех на&nbsp;пустом перроне</span></div>
+        <div class="shard shard-2" data-speed="1.1"><span>двенадцать секунд молчания</span></div>
+        <div class="shard shard-3" data-speed="0.8"><span>свет фонаря на&nbsp;твоей щеке</span></div>
+        <div class="shard shard-4" data-speed="1.4"><span>последняя станция. первый снег</span></div>
+        <div class="shard shard-5" data-speed="0.9"><span>ты говорила: не&nbsp;оборачивайся</span></div>
+      </div>
+      <div class="content">
+        <p class="label" data-anim>IV · осколки</p>
+        <h2 class="big" data-anim>Память — это стекло.</h2>
+        <p class="sub" data-anim>Чем крепче держишь, тем глубже оно входит под&nbsp;кожу.</p>
+      </div>
+    </section>
+
+    <!-- V. Трещины -->
+    <section class="scene tall" id="s-crack">
+      <div class="content">
+        <p class="label" data-anim>V · трещины</p>
+        <h2 class="big ca" data-anim>Мир треснул не&nbsp;тогда, когда ты ушла.</h2>
+        <p class="sub" data-anim>А&nbsp;в&nbsp;ту ночь, когда я&nbsp;не&nbsp;смог вспомнить твой голос.</p>
+      </div>
+    </section>
+
+    <!-- VI. То, что ползёт в темноте -->
+    <section class="scene xtall" id="s-fear">
+      <div class="content">
+        <p class="label" data-anim>VI · то, что ползёт в&nbsp;темноте</p>
+        <h2 class="big" data-anim>У&nbsp;страха тысяча ног. И&nbsp;все они знают дорогу ко&nbsp;мне.</h2>
+        <p class="sub" data-anim>Но&nbsp;если долго смотреть ему в&nbsp;глаза&nbsp;— он&nbsp;превращается в&nbsp;память.<br>А&nbsp;память уже не&nbsp;страшна. Она просто болит.</p>
+      </div>
+    </section>
+
+    <!-- VII. Звёзды -->
+    <section class="scene xtall" id="s-cosmos">
+      <div class="content">
+        <p class="label" data-anim>VII · звёзды</p>
+        <h2 class="big" data-anim>Вселенной четырнадцать миллиардов лет.</h2>
+        <p class="sub" data-anim>И&nbsp;всё это время она готовила один короткий вечер. Наш.</p>
+      </div>
+    </section>
+
+    <!-- VIII. Время -->
+    <section class="scene tall" id="s-time">
+      <div class="dial" aria-hidden="true">
+        <div class="dial-face">
+          <div class="dial-hand dial-hand-h" id="hand-h"></div>
+          <div class="dial-hand dial-hand-m" id="hand-m"></div>
+          <div class="dial-center"></div>
+        </div>
+      </div>
+      <div class="content">
+        <p class="label" data-anim>VIII · время</p>
+        <h2 class="big" data-anim>Если где-то время течёт назад&nbsp;—</h2>
+        <p class="sub" data-anim>значит, там ты сейчас поворачиваешься. И&nbsp;идёшь ко&nbsp;мне.</p>
+      </div>
+    </section>
+
+    <!-- IX. Один -->
+    <section class="scene tall" id="s-alone">
+      <div class="content">
+        <p class="label" data-anim>IX · один</p>
+        <h2 class="big" data-anim>Одиночество — это не&nbsp;когда рядом никого.</h2>
+        <p class="sub" data-anim>Это когда рядом есть все. Кроме одного человека.</p>
+      </div>
+    </section>
+
+    <!-- X. Свет -->
+    <section class="scene xtall scene-light" id="s-light">
+      <div class="content">
+        <p class="label" data-anim>X · свет</p>
+        <h2 class="big" data-anim>Ты не&nbsp;исчезла.</h2>
+        <p class="sub" data-anim>Ты стала светом, в&nbsp;котором я&nbsp;теперь вижу всё остальное.</p>
+      </div>
+    </section>
+
+    <!-- XI. Тишина -->
+    <section class="scene xtall" id="s-silence">
+      <div class="content">
+        <div data-anim aria-hidden="true"><div class="silence-dot"></div></div>
+      </div>
+    </section>
+
+    <!-- XII. Финал -->
+    <section class="scene xtall" id="s-final">
+      <div class="content">
+        <p class="label" data-anim>в&nbsp;самом конце</p>
+        <h2 class="big quote" data-anim>Иногда вся наша жизнь&nbsp;— это лишь несколько мгновений, которые кто&#8209;то продолжает хранить в&nbsp;своей памяти.</h2>
+        <p class="sub final-sub" data-anim>Теперь их хранишь и&nbsp;ты.</p>
+        <button class="return" id="return-top" data-anim>
+          <span class="return-mark" aria-hidden="true">✽</span>
+          <span>дождь ещё идёт. можно вернуться в&nbsp;начало</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════ ИНТЕРФЕЙС (почти невидимый) ═══════════ -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <div class="hint" id="hint" aria-hidden="true">
+    <span class="hint-line"></span>
+    <span class="hint-text">листайте. медленно.</span>
+  </div>
+
+  <button class="audio-toggle" id="audio-toggle" aria-label="Выключить звук" aria-pressed="true">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+
+  <div id="cursor" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/glass.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
