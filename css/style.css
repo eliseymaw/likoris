@@ -607,6 +607,20 @@ body.low-fx .shard span { animation: none; }
   0%, 100% { opacity: 0.35; }
   50%      { opacity: 1; }
 }
+.pre-quiet {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: rgba(232, 230, 227, 0.35);
+  margin-top: 3rem;
+}
+.pre-quiet a {
+  color: rgba(232, 230, 227, 0.55);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pre-quiet a:hover { color: var(--ink); }
 
 /* ─────────── Мобильные ─────────── */
 

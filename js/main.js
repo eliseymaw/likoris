@@ -7,10 +7,13 @@
 (function () {
   'use strict';
 
-  // ?motion — принудительно полный режим (для отладки и тех, кто хочет всё несмотря на системную настройку)
-  const forceMotion = new URLSearchParams(location.search).has('motion');
-  const reduced = !forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Движение — содержание этого сайта, и вход за явным кликом,
+  // поэтому системный prefers-reduced-motion не выключает историю,
+  // а лишь приглушает качество; статичная версия — по ?static.
+  const urlq = new URLSearchParams(location.search);
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const libsOk = window.gsap && window.ScrollTrigger && window.Lenis && window.THREE;
+  const reduced = urlq.has('static') || !libsOk;
 
   const preloader = document.getElementById('preloader');
 
@@ -241,11 +244,21 @@
     return el.querySelectorAll('.w');
   }
 
-  // на мобильных blur в ревилах слишком дорог — обходимся движением
+  // на мобильных blur в ревилах слишком дорог — обходимся движением;
+  // при системном «уменьшить движение» стартуем со среднего качества
   const LITE = window.innerWidth < 768;
-  if (LITE) {
+  if (LITE || (prefersReduced && !urlq.has('motion'))) {
     qLevel = 1;
     applyQuality();
+  }
+
+  // честно предложить тихую версию тем, у кого анимации приглушены
+  if (prefersReduced) {
+    const note = document.createElement('p');
+    note.className = 'pre-quiet';
+    note.innerHTML = 'в вашей системе анимации приглушены&nbsp;— <a href="?static">есть тихая версия</a>';
+    note.addEventListener('click', e => e.stopPropagation());
+    preloader.querySelector('.pre-inner').appendChild(note);
   }
 
   gsap.utils.toArray('.scene').forEach(scene => {
